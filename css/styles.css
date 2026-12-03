@@ -560,3 +560,228 @@
         animation-iteration-count: 1 !important;
       }
     }
+
+    .welcome-screen {
+      display: none;
+    }
+
+    body.is-gated {
+      overflow: hidden;
+    }
+
+    body.is-gated .welcome-screen {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(91, 192, 190, 0.13), transparent 42%),
+        var(--paper);
+      color: var(--ink);
+      text-align: center;
+    }
+
+    body.is-gated #portfolio-content {
+      display: none;
+    }
+
+    .welcome-orbs {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-orb {
+      position: absolute;
+      left: var(--orb-left, 50%);
+      top: var(--orb-top, 50%);
+      width: var(--orb-size);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      background: linear-gradient(
+        145deg,
+        hsl(var(--orb-hue, 175), 90%, 86%),
+        hsl(var(--orb-hue, 175), 55%, 58%)
+      );
+      box-shadow:
+        inset -12px -14px 22px rgba(11, 19, 43, 0.13),
+        inset 9px 10px 18px rgba(255, 255, 255, 0.5),
+        0 12px 30px rgba(11, 19, 43, 0.12);
+      transform: translate3d(var(--dodge-x, 0), var(--dodge-y, 0), 0);
+      transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      will-change: transform;
+      animation: orb-float 4s ease-in-out infinite alternate;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    .welcome-orb:nth-child(1) { --float-delay: -1s; }
+    .welcome-orb:nth-child(2) { --float-delay: -2.5s; }
+    .welcome-orb:nth-child(3) { --float-delay: -0.5s; }
+    .welcome-orb:nth-child(4) { --float-delay: -3s; }
+    .welcome-orb:nth-child(5) { --float-delay: -1.5s; }
+    .welcome-orb:nth-child(6) { --float-delay: -3.5s; }
+    .welcome-orb:nth-child(7) { --float-delay: -2s; }
+    .welcome-orb:nth-child(8) { --float-delay: -0.8s; }
+    .welcome-orb:nth-child(9) { --float-delay: -2.2s; }
+    .welcome-orb:nth-child(10) { --float-delay: -1.7s; }
+    .welcome-orb:nth-child(11) { --float-delay: -2.8s; }
+    .welcome-orb:nth-child(12) { --float-delay: -0.9s; }
+    .welcome-orb:nth-child(13) { --float-delay: -3.2s; }
+    .welcome-orb:nth-child(14) { --float-delay: -1.2s; }
+    .welcome-orb:nth-child(15) { --float-delay: -2.4s; }
+    .welcome-orb:nth-child(16) { --float-delay: -0.6s; }
+    .welcome-orb:nth-child(17) { --float-delay: -3.4s; }
+    .welcome-orb:nth-child(18) { --float-delay: -1.9s; }
+
+    .welcome-copy {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 40px, 650px);
+      margin-top: -80px;
+      pointer-events: none;
+    }
+
+    .welcome-eyebrow {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .welcome-copy h1 {
+      max-width: none;
+      color: var(--ink);
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      line-height: 1.05;
+    }
+
+    .welcome-copy > p:last-child {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 2vw, 1.12rem);
+    }
+
+    .welcome-continue {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin: 24px auto 0;
+      padding: 10px 17px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--deep);
+      color: var(--on-deep);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .welcome-screen.is-found .welcome-entry {
+      display: none;
+    }
+
+    .welcome-screen.is-found .welcome-continue {
+      display: inline-flex;
+    }
+
+    .welcome-continue:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      color: var(--button-fg);
+    }
+
+    .welcome-continue:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .welcome-entry {
+      position: absolute;
+      z-index: 2;
+      top: var(--orb-top, 50%);
+      left: var(--orb-left, 50%);
+      display: flex;
+      width: var(--orb-size, 60px);
+      aspect-ratio: 1;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      background: linear-gradient(
+        145deg,
+        hsl(var(--orb-hue, 175), 90%, 86%),
+        hsl(var(--orb-hue, 175), 55%, 58%)
+      );
+      box-shadow:
+        inset -12px -14px 22px rgba(11, 19, 43, 0.14),
+        inset 9px 10px 18px rgba(255, 255, 255, 0.55),
+        0 14px 34px rgba(11, 19, 43, 0.2);
+      color: #0b132b;
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 750;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      animation: orb-float 4s ease-in-out infinite alternate;
+      animation-delay: -1s;
+    }
+
+    .welcome-entry:hover {
+      box-shadow:
+        inset -12px -14px 22px rgba(11, 19, 43, 0.1),
+        inset 9px 10px 18px rgba(255, 255, 255, 0.6),
+        0 18px 42px rgba(11, 19, 43, 0.24);
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .welcome-entry:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 6px;
+    }
+
+    .welcome-hint {
+      position: absolute;
+      bottom: 3.5%;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes orb-float {
+      from {
+        margin-top: -5px;
+      }
+
+      to {
+        margin-top: 7px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .welcome-copy {
+        width: min(100% - 32px, 650px);
+        margin-top: -105px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-orb,
+      .welcome-entry {
+        animation: none;
+        transition: none;
+      }
+    }

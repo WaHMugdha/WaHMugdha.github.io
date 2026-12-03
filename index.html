@@ -9,8 +9,40 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/theme.js" defer></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/entry.js" defer></script>
 </head>
 <body>
+  <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+    <div class="welcome-orbs" aria-hidden="true">
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+      <span class="welcome-orb" data-dodge></span>
+    </div>
+    <div class="welcome-copy">
+      <h1 id="welcome-title">Hello, curious human.</h1>
+      <p>These little things are shy. Find the one that isn't.</p>
+      <button class="welcome-continue" type="button">Get to know me <span aria-hidden="true">→</span></button>
+    </div>
+    <button class="welcome-entry" type="button" aria-label="Enter Mugdha's portfolio">
+    </button>
+  </section>
+
+  <div id="portfolio-content">
   <header>
     <nav class="wrap" aria-label="Main navigation">
       <a class="brand" href="#top">Mugdha Walawalkar</a>
@@ -33,9 +65,9 @@
       <p class="eyebrow">Data Science · Machine Learning · Software Engineering</p>
       <h1>Namaskar, I’m Mugdha.</h1>
       <p class="hero-copy">
-        I’m a MSc Computer Science (Data Science) student at Trinity College Dublin,
-        with 2+ years of software engineering experience and a passion for building
-        data-driven tools and applications.
+        You found me! I’m a MSc Computer Science (Data Science) student at Trinity College Dublin,
+        with 2+ years of software engineering experience. I enjoy following curious questions
+        through data, code and machine learning, then turning what I find into useful tools.
       </p>
       <div class="actions">
         <a class="button" href="Mugdha_Walawalkar_Resume.pdf" download>Download my resume</a>
@@ -47,7 +79,7 @@
       <section id="about">
         <h2>About</h2>
         <p class="detail">
-          My experience spans machine learning, NLP, data analysis and software quality. I enjoy turning complex data and unfamiliar codebases into clear, useful insights. I’m interested in graduate and internship opportunities in data science, machine learning, and related fields.
+          I enjoy a good puzzle: exploring data, getting to know an unfamiliar codebase, and finding a clear way to explain what I uncover. My experience spans machine learning, NLP, data analysis and software quality. I’m interested in graduate and internship opportunities in data science, machine learning, and related fields.
         </p>
       </section>
 
@@ -158,7 +190,6 @@
 
       <section id="skills">
         <h2>Skills</h2>
-        <p class="flip-instructions">Hover over or focus a card to see the details.</p>
         <div class="skills">
           <article class="flip-card" tabindex="0" aria-label="Languages skills. Hover or focus to reveal details.">
             <div class="flip-inner">
@@ -234,7 +265,7 @@
 
       <section id="contact">
         <h2>Let’s connect</h2>
-        <p class="intro">Based in Dublin, Ireland. For data science, machine learning, or software engineering enquiries, please email me.</p>
+        <p class="intro">I am based in Dublin, Ireland. For data science, machine learning, or software engineering enquiries, please email me.</p>
         <p><a class="contact-link" href="mailto:walawalkarmugdha@gmail.com">walawalkarmugdha@gmail.com</a> · <a class="contact-link" href="https://www.linkedin.com/in/themugdhawalawalkar/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
       </section>
     </main>
@@ -243,5 +274,6 @@
   <footer>
     <div class="wrap">© 2026 Mugdha Walawalkar</div>
   </footer>
+  </div>
 </body>
 </html>
